@@ -11,7 +11,7 @@ p <- 0.2 # probability of success under H0
 num_iters <- 10^6 
 set.seed(1) 
 
-for (g in c("All", levels(group))) {
+for (g in levels(group)) {
     in_group <- if (g == "All") seq_len(nrow(players)) else which(group == g)
     n <- length(in_group) # number of players
     obs_freq <- sum(ends_3or8[in_group]) # observed number ending in 3 or 8
@@ -37,7 +37,6 @@ for (g in c("All", levels(group))) {
         ", proportion =", round(obs_freq / n, 3),
         ", simulated p =", p_value, ", exact p =", signif(p_exact, 4), "\n")
     
-    # All : n = 20497 , observed = 4656 , expected = 4099.4 , proportion = 0.227 , simulated p = 9.99999e-07 , exact p = 6.233e-22 
-    # UK : n = 698 , observed = 210 , expected = 139.6 , proportion = 0.301 , simulated p = 9.99999e-07 , exact p = 1.616e-10 
-    # Germany : n = 423 , observed = 101 , expected = 84.6 , proportion = 0.239 , simulated p = 0.05158295 , exact p = 0.05155 
+    # UK : n = 2698 , observed = 890 , expected = 539.6 , proportion = 0.33 , simulated p = 9.99999e-07 , exact p = 1.594e-56 
+    # Germany : n = 1393 , observed = 295 , expected = 278.6 , proportion = 0.212 , simulated p = 0.2840027 , exact p = 0.2838 
 }

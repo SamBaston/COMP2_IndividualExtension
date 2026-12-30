@@ -1,16 +1,21 @@
 # load players data
 players <- read.csv(gzfile("data/players.csv.gz"), stringsAsFactors = FALSE)
 
-# Clean player data - active in the 2025 season, drop missing heights, drop impossible height values
+# Clean player data - drop missing heights, impossible height values, and blank nationalities
 LB <- 100
 UB  <- 250
 players_cleaned <- subset(
   players,
-  last_season == 2025 & height_in_cm >= LB & height_in_cm <= UB,
-  select = c(player_id, name, height_in_cm, country_of_citizenship, current_club_name)
+  height_in_cm >= LB & height_in_cm <= UB & country_of_citizenship != "",
+  select = c(player_id, name, height_in_cm, country_of_citizenship, current_club_name, 
+  current_club_domestic_competition_id, market_value_in_eur)
 )
-keep <- c("player_id", "name", "height_in_cm", "country_of_citizenship", "current_club_name")
-players <- players[, keep]
+
+turkiye <- players_cleaned$country_of_citizenship == "Türkiye"
+players_cleaned$country_of_citizenship[turkiye] <- "Turkey"
+
+no_league <- players_cleaned$current_club_domestic_competition_id == ""
+players_cleaned$current_club_domestic_competition_id[no_league] <- "Unknown"
 
 # export to csv
 write.csv(players_cleaned, "data/players_cleaned.csv", row.names = FALSE)
