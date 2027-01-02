@@ -31,7 +31,7 @@ countries_grouped <- data.frame(
     k = as.vector(k),
     proportion = round(as.vector(k / n), 3),
     prob_A = round(as.vector(prob_A), 3),
-    group = ifelse(prob_A >= 0.9, "A", ifelse(prob_A <= 0.1, "B", "unclear"))
+    group = ifelse(n < 30, "unclear", ifelse(prob_A >= 0.9, "A", ifelse(prob_A <= 0.1, "B", "unclear")))
 )
 countries_grouped <- countries_grouped[order(-countries_grouped$prob_A), ] # most likely group A first
 

@@ -8,7 +8,7 @@ players_cleaned <- subset(
   players,
   height_in_cm >= LB & height_in_cm <= UB & country_of_citizenship != "",
   select = c(player_id, name, height_in_cm, country_of_citizenship, current_club_name, 
-  current_club_domestic_competition_id, market_value_in_eur)
+  current_club_domestic_competition_id, market_value_in_eur, last_season, position, date_of_birth)
 )
 
 turkiye <- players_cleaned$country_of_citizenship == "Türkiye"
